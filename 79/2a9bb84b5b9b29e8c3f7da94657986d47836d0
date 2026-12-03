@@ -1,0 +1,19 @@
+qr-code/generate.sh
+  s_52d0ec33cc24cf::t_98f5bff9bd8cd4 12-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "792a9bb84b5b9b29e8c3f7da94657986d47836d0",
+  "prompts": {},
+  "sessions": {
+    "s_52d0ec33cc24cf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3203b202-91e3-4db9-923e-d386e9e7b777",
+        "model": "unknown"
+      },
+      "human_author": "esromerog <esromerog@gmail.com>"
+    }
+  }
+}
