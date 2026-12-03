@@ -53,9 +53,7 @@ export function GameProvider({
   };
 
   return (
-    <GameContext value={game}>
-      <div className="enter-fade flex flex-1 flex-col">{children}</div>
-    </GameContext>
+    <GameContext value={game}>{children}</GameContext>
   );
 }
 

@@ -52,11 +52,6 @@
   --text-headline--line-height: 1.875rem;
   --text-title: 1.25rem; /* 20 / 25, Jua ("subtitle" in Figma) */
   --text-title--line-height: 1.5625rem;
-
-  /* Material 3 easing tokens */
-  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
-  --ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
 }
 
 /* The accent follows the drink type (app/lib/drink-types.ts). */
@@ -135,7 +130,6 @@ dialog.modal[open]::after {
 .btn::before {
   inset: -2px;
   --sketch-fill: var(--btn-bg);
-  transition: background-color 150ms var(--ease-emphasized);
 }
 .btn:is(:hover, :active, :focus-visible) {
   background-color: transparent;
@@ -206,7 +200,7 @@ dialog.modal[open]::after {
   padding-bottom: calc(env(safe-area-inset-bottom) + 1.5rem);
 }
 
-/* Mercury's iridescent underline: the gradient of Figma 107:66, drifting */
+/* Mercury's iridescent underline: the gradient of Figma 107:66 */
 .iridescent {
   background-image: linear-gradient(
     90deg,
@@ -216,127 +210,12 @@ dialog.modal[open]::after {
     #fd4885 80%,
     #0ef5ec
   );
-  background-size: 200% 100%;
-  animation: iridescent 3s linear infinite;
-}
-@keyframes iridescent {
-  to {
-    background-position: -200% 0;
-  }
 }
 
-/* "scroll down" on the intro, arriving after the greeting has been read */
-.scroll-cue {
-  animation: scroll-cue 500ms var(--ease-emphasized-decelerate) 1500ms both;
-}
-@keyframes scroll-cue {
-  from {
-    opacity: 0;
-    translate: 0 -12px;
-  }
-}
-
-/* Loading sparkles: each one breathes and turns a little, out of step */
-.twinkle {
-  animation: twinkle 2.4s ease-in-out infinite;
-}
-@keyframes twinkle {
-  50% {
-    opacity: 0.25;
-    scale: 0.6;
-    rotate: 20deg;
-  }
-}
-
-/* ---- Motion: https://m3.material.io/styles/motion/transitions ---- */
-
-/* Content fading in once the data has loaded */
-.enter-fade {
-  animation: fade-in 300ms var(--ease-emphasized-decelerate) both;
-}
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-/* Let taps through while a transition is running */
-::view-transition {
-  pointer-events: none;
-}
-
-/* Forward and backward: shared axis with a fade */
-@keyframes slide-from {
-  from {
-    translate: var(--slide) 0;
-  }
-}
-@keyframes slide-to {
-  to {
-    translate: var(--slide) 0;
-  }
-}
-@keyframes fade-out {
-  to {
-    opacity: 0;
-  }
-}
-::view-transition-old(.nav-forward) {
-  --slide: -30px;
-  animation:
-    100ms var(--ease-emphasized-accelerate) both fade-out,
-    400ms var(--ease-emphasized) both slide-to;
-}
-::view-transition-new(.nav-forward) {
-  --slide: 30px;
-  animation:
-    300ms var(--ease-emphasized-decelerate) 100ms both fade-in,
-    400ms var(--ease-emphasized) both slide-from;
-}
-::view-transition-old(.nav-back) {
-  --slide: 30px;
-  animation:
-    100ms var(--ease-emphasized-accelerate) both fade-out,
-    400ms var(--ease-emphasized) both slide-to;
-}
-::view-transition-new(.nav-back) {
-  --slide: -30px;
-  animation:
-    300ms var(--ease-emphasized-decelerate) 100ms both fade-in,
-    400ms var(--ease-emphasized) both slide-from;
-}
-
-/* Container transform: a card growing into a screen, and back */
-::view-transition-group(.container) {
-  animation-duration: 500ms;
-  animation-timing-function: var(--ease-emphasized);
-  overflow: hidden;
-  border-radius: 0.5rem;
-}
-::view-transition-old(.container),
-::view-transition-new(.container) {
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-::view-transition-old(.container) {
-  animation: 150ms linear both fade-out;
-}
-::view-transition-new(.container) {
-  animation: 350ms linear 100ms both fade-in;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*),
-  .enter-fade {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
-  }
-  .iridescent,
-  .scroll-cue,
-  .twinkle {
-    animation: none;
-  }
+/* No animations for now, daisyUI's own (modal, buttons) included. The flow's
+   snapping and smooth scroll are scrolling, so they stay. */
+*,
+*::before,
+*::after {
+  transition: none !important;
 }

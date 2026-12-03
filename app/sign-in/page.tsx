@@ -8,7 +8,6 @@ import { useReducer } from "spacetimedb/react";
 import logo from "@/app/assets/figma/logo.svg";
 import LineInput from "@/app/components/line-input";
 import Screen from "@/app/components/screen";
-import { PageTransition } from "@/app/components/transitions";
 import { useGame } from "@/app/lib/game-context";
 import { newClaimCode, saveClaimCode } from "@/app/lib/guest-claim";
 import { reducers } from "@/app/lib/module_bindings";
@@ -47,46 +46,44 @@ export default function SignIn() {
   }
 
   return (
-    <PageTransition>
-      <Screen className="items-center justify-center text-center">
-        <Image src={logo} alt="bommo" priority className="mt-10" />
-        <div className="mt-[16dvh] flex w-full max-w-[16.125rem] flex-col gap-3">
-          <form
-            className="flex flex-col gap-6"
-            onSubmit={(event) => {
-              event.preventDefault();
-              signIn({ login_hint: email });
-            }}
-          >
-            <LineInput
-              type="email"
-              required
-              aria-label="email"
-              placeholder="email"
-              autoComplete="email"
-              lineClassName="text-secondary"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-            <button type="submit" className="btn btn-secondary">
-              continue
-            </button>
-          </form>
-          <p className="font-bold">or</p>
-          <button
-            type="button"
-            className="btn btn-outline"
-            onClick={() => signIn({ connection: "google-oauth2" })}
-          >
-            continue with Google
+    <Screen className="items-center justify-center text-center">
+      <Image src={logo} alt="bommo" priority className="mt-10" />
+      <div className="mt-[16dvh] flex w-full max-w-[16.125rem] flex-col gap-3">
+        <form
+          className="flex flex-col gap-6"
+          onSubmit={(event) => {
+            event.preventDefault();
+            signIn({ login_hint: email });
+          }}
+        >
+          <LineInput
+            type="email"
+            required
+            aria-label="email"
+            placeholder="email"
+            autoComplete="email"
+            lineClassName="text-secondary"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+          />
+          <button type="submit" className="btn btn-secondary">
+            continue
           </button>
-          {error && (
-            <p role="alert" className="text-sm font-bold">
-              {error}
-            </p>
-          )}
-        </div>
-      </Screen>
-    </PageTransition>
+        </form>
+        <p className="font-bold">or</p>
+        <button
+          type="button"
+          className="btn btn-outline"
+          onClick={() => signIn({ connection: "google-oauth2" })}
+        >
+          continue with Google
+        </button>
+        {error && (
+          <p role="alert" className="text-sm font-bold">
+            {error}
+          </p>
+        )}
+      </div>
+    </Screen>
   );
 }

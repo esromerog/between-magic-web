@@ -39,10 +39,9 @@ export default function IntroStep({
           </RatingDoodle>
         </div>
 
-        {/* Fades in after a moment, see .scroll-cue in globals.css */}
         <ArrowCue
           direction="down"
-          className="scroll-cue mt-[8dvh] max-w-[12.5rem]"
+          className="mt-[8dvh] max-w-[12.5rem]"
           onClick={onNext}
         >
           scroll down to customize and play!

@@ -45,7 +45,7 @@ export default function JobStep({
         {jobs.map((option) => (
           <label
             key={option}
-            className={`sketch cursor-pointer rounded-sm px-4 py-3 transition-transform duration-300 ease-emphasized has-focus-visible:outline-2 has-focus-visible:outline-offset-4 active:scale-[0.98] [@media(max-height:760px)]:py-2 ${tilts[option]} ${
+            className={`sketch cursor-pointer rounded-sm px-4 py-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-4 [@media(max-height:760px)]:py-2 ${tilts[option]} ${
               job === option
                 ? "text-accent-content [--sketch-fill:var(--color-accent)]"
                 : ""

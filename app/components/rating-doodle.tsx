@@ -8,8 +8,8 @@ import underline from "@/app/assets/figma/doodle-underline.svg";
 import Icon from "@/app/components/mask-icon";
 import type { Rank } from "@/app/lib/module_bindings/types";
 
-// Colors from the Figma palette (144:1354). Mercury's underline is the animated
-// gradient from 107:66, with the yellow sparks of the intro frame.
+// Colors from the Figma palette (144:1354). Mercury's underline is the gradient
+// from 107:66, with the yellow sparks of the intro frame.
 const colors: Record<Rank["tag"], { underline: string; ticks: string }> = {
   Bronze: { underline: "text-[#ff8159]", ticks: "text-[#ff8159]" },
   Silver: { underline: "text-info", ticks: "text-info" },

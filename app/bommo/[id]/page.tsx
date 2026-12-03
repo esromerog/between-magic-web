@@ -13,7 +13,6 @@ import { useSendToWorld } from "@/app/lib/world";
 import type { Job } from "@/app/lib/module_bindings/types";
 import { signInPath, useRedirect } from "@/app/lib/navigation";
 import { isValidName } from "@/app/lib/profanity";
-import { PageTransition } from "@/app/components/transitions";
 import HowToPlayStep from "./how-to-play-step";
 import IntroStep from "./intro-step";
 import JobStep from "./job-step";
@@ -67,13 +66,13 @@ export default function BommoFlow() {
   }
 
   // Saves the character, then goes where `next` says.
-  async function save(next: () => Promise<string>, transitionTypes?: string[]) {
+  async function save(next: () => Promise<string>) {
     if (!job || !nameReady) return;
     setSaving(true);
     setError(undefined);
     try {
       await registerCharacter({ characterId, name: name.trim(), job: { tag: job } });
-      router.push(await next(), { transitionTypes });
+      router.push(await next());
     } catch (e) {
       setError((e as Error).message);
       setSaving(false);
@@ -81,64 +80,59 @@ export default function BommoFlow() {
   }
 
   return (
-    <PageTransition>
-      <main
-        ref={scroller}
-        data-drink={drinkTypeOf(character)}
-        className="relative h-dvh snap-y snap-mandatory overflow-y-auto overscroll-contain bg-base-100 [scrollbar-width:none] motion-safe:scroll-smooth"
-      >
-        <HowToPlayStep ref={howToPlay} onBack={() => scrollTo(intro)} />
-        <IntroStep
-          ref={intro}
+    <main
+      ref={scroller}
+      data-drink={drinkTypeOf(character)}
+      className="relative h-dvh snap-y snap-mandatory overflow-y-auto overscroll-contain bg-base-100 [scrollbar-width:none] motion-safe:scroll-smooth"
+    >
+      <HowToPlayStep ref={howToPlay} onBack={() => scrollTo(intro)} />
+      <IntroStep
+        ref={intro}
+        character={character}
+        onHowToPlay={() => scrollTo(howToPlay)}
+        onNext={() => scrollTo(nameStep)}
+      />
+      <NameStep
+        ref={nameStep}
+        inputRef={nameInput}
+        name={name}
+        onChange={setName}
+        onNext={() => scrollTo(jobStep)}
+      />
+      {nameReady && (
+        <JobStep
+          ref={jobStep}
+          job={job}
+          onChange={setJob}
+          onNext={() => scrollTo(reviewStep)}
+        />
+      )}
+      {nameReady && job && (
+        <ReviewStep
+          ref={reviewStep}
           character={character}
-          onHowToPlay={() => scrollTo(howToPlay)}
-          onNext={() => scrollTo(nameStep)}
-        />
-        <NameStep
-          ref={nameStep}
-          inputRef={nameInput}
           name={name}
-          onChange={setName}
-          onNext={() => scrollTo(jobStep)}
+          job={job}
+          saving={saving}
+          error={error}
+          onEditName={() => {
+            scrollTo(nameStep);
+            nameInput.current?.focus({ preventScroll: true });
+          }}
+          onEditJob={() => scrollTo(jobStep)}
+          onAddToWorld={() =>
+            save(async () => {
+              await sendToWorld(characterId);
+              return world;
+            })
+          }
+          onSave={() =>
+            save(async () =>
+              isSignedIn ? "/collection" : signInPath("/collection"),
+            )
+          }
         />
-        {nameReady && (
-          <JobStep
-            ref={jobStep}
-            job={job}
-            onChange={setJob}
-            onNext={() => scrollTo(reviewStep)}
-          />
-        )}
-        {nameReady && job && (
-          <ReviewStep
-            ref={reviewStep}
-            character={character}
-            name={name}
-            job={job}
-            saving={saving}
-            error={error}
-            onEditName={() => {
-              scrollTo(nameStep);
-              nameInput.current?.focus({ preventScroll: true });
-            }}
-            onEditJob={() => scrollTo(jobStep)}
-            // The review card grows into the world screen (container transform)
-            onAddToWorld={() =>
-              save(async () => {
-                await sendToWorld(characterId);
-                return world;
-              })
-            }
-            onSave={() =>
-              save(
-                async () =>
-                  isSignedIn ? "/collection" : signInPath("/collection"),
-                ["nav-forward"],
-              )
-            }
-          />
-        )}
-      </main>
-    </PageTransition>
+      )}
+    </main>
   );
 }

@@ -41,7 +41,7 @@ function NextArrow({
       type="button"
       aria-label="next"
       disabled={disabled}
-      className="grid size-12 shrink-0 cursor-pointer place-items-center rounded-full transition-opacity disabled:cursor-default disabled:opacity-25"
+      className="grid size-12 shrink-0 cursor-pointer place-items-center rounded-full disabled:cursor-default disabled:opacity-25"
       onClick={onClick}
     >
       <Icon src={arrowImage} className="rotate-180" />

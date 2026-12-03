@@ -8,7 +8,6 @@ import { useUser } from "@auth0/nextjs-auth0";
 import { useReducer } from "spacetimedb/react";
 import LineInput from "@/app/components/line-input";
 import Screen from "@/app/components/screen";
-import { PageTransition } from "@/app/components/transitions";
 import { useGame } from "@/app/lib/game-context";
 import { reducers } from "@/app/lib/module_bindings";
 import { safeReturnTo, signInPath, useRedirect } from "@/app/lib/navigation";
@@ -39,61 +38,59 @@ export default function Username() {
   })}`;
 
   return (
-    <PageTransition>
-      <Screen className="items-center text-center">
-        <form
-          className="flex w-full flex-1 flex-col items-center justify-center pt-11"
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (!valid) return;
-            setPlayerName({ name: name.trim() }).catch((e: Error) =>
-              setError(e.message),
-            );
-          }}
-        >
-          <label htmlFor="username" className="font-display text-headline">
-            username
-          </label>
-          <p className="max-w-60">
-            you don’t yet have an account with this email! what do you want to be
-            called?
-          </p>
-          <div className="mt-10 w-full">
-            <LineInput
-              id="username"
-              aria-invalid={isProfane(name)}
-              autoCapitalize="none"
-              maxLength={MAX_LENGTH}
-              spellCheck={false}
-              lineClassName="text-secondary"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-            />
-          </div>
-          <button
-            type="submit"
-            className="btn btn-secondary mt-8 w-full max-w-[16.125rem]"
-            disabled={!valid}
-          >
-            create account
-          </button>
-          {error && (
-            <p role="alert" className="mt-3 text-sm font-bold">
-              {error}
-            </p>
-          )}
-        </form>
-        <div className="flex flex-col items-center gap-3">
-          {user?.email && (
-            <p className="max-w-52 wrap-anywhere">
-              signing up with {user.email}
-            </p>
-          )}
-          <a href={otherEmail} className="font-bold underline">
-            use another email
-          </a>
+    <Screen className="items-center text-center">
+      <form
+        className="flex w-full flex-1 flex-col items-center justify-center pt-11"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!valid) return;
+          setPlayerName({ name: name.trim() }).catch((e: Error) =>
+            setError(e.message),
+          );
+        }}
+      >
+        <label htmlFor="username" className="font-display text-headline">
+          username
+        </label>
+        <p className="max-w-60">
+          you don’t yet have an account with this email! what do you want to be
+          called?
+        </p>
+        <div className="mt-10 w-full">
+          <LineInput
+            id="username"
+            aria-invalid={isProfane(name)}
+            autoCapitalize="none"
+            maxLength={MAX_LENGTH}
+            spellCheck={false}
+            lineClassName="text-secondary"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+          />
         </div>
-      </Screen>
-    </PageTransition>
+        <button
+          type="submit"
+          className="btn btn-secondary mt-8 w-full max-w-[16.125rem]"
+          disabled={!valid}
+        >
+          create account
+        </button>
+        {error && (
+          <p role="alert" className="mt-3 text-sm font-bold">
+            {error}
+          </p>
+        )}
+      </form>
+      <div className="flex flex-col items-center gap-3">
+        {user?.email && (
+          <p className="max-w-52 wrap-anywhere">
+            signing up with {user.email}
+          </p>
+        )}
+        <a href={otherEmail} className="font-bold underline">
+          use another email
+        </a>
+      </div>
+    </Screen>
   );
 }

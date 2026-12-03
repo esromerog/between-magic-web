@@ -66,7 +66,6 @@ export default function HowToPlayButton({
       >
         how to play?
       </button>
-      {/* Comes from the top and leaves that way, like the section in the flow */}
       <dialog
         ref={dialog}
         aria-label="how to play?"

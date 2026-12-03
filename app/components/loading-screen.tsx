@@ -24,23 +24,17 @@ export default function LoadingScreen({ error }: { error?: string }) {
   return (
     <Screen className="items-center justify-center text-center">
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        {sparkles.map(({ src, left, top, flipped }, index) => (
-          // The wrapper twinkles, so it doesn't undo the image's own flip
-          <span
+        {sparkles.map(({ src, left, top, flipped }) => (
+          <Image
             key={`${left} ${top}`}
-            className="twinkle absolute flex"
+            src={src}
+            alt=""
+            className={`absolute ${flipped ? "rotate-180 -scale-y-100" : ""}`}
             style={{
               left: `${(left / 402) * 100}%`,
               top: `${(top / 874) * 100}%`,
-              animationDelay: `${index * -0.55}s`,
             }}
-          >
-            <Image
-              src={src}
-              alt=""
-              className={flipped ? "rotate-180 -scale-y-100" : ""}
-            />
-          </span>
+          />
         ))}
       </div>
       <Image src={logo} alt="bommo" priority className="mt-12" />
