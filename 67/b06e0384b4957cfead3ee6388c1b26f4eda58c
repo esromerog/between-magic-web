@@ -1,0 +1,75 @@
+app/collection/[type]/[id]/page.tsx
+  s_dc14b4869d671c::t_0fa43f12ace990 13
+app/bommo/[id]/job-step.tsx
+  s_dc14b4869d671c::t_0f46c359549a5d 48
+app/components/bommo-card.tsx
+  s_dc14b4869d671c::t_0fa43f12ace990 21-22,24-33
+  s_dc14b4869d671c::t_0f46c359549a5d 23
+app/components/rating-doodle.tsx
+  s_dc14b4869d671c::t_0f46c359549a5d 11-12
+next.config.ts
+  s_0685478a2c5635::t_488b83d75c7609 2-8,13
+app/bommo/[id]/page.tsx
+  s_dc14b4869d671c::t_0fa43f12ace990 83-107,109-113,115-129,132-133,135-136
+  s_dc14b4869d671c::t_0f46c359549a5d 69,75,130-131
+app/components/bommo-screen.tsx
+  s_dc14b4869d671c::t_f4f17e9bb1a713 18
+  s_dc14b4869d671c::t_0fa43f12ace990 42-48,50-51,53-56,58-70,72-95
+app/bommo/[id]/review-step.tsx
+  s_dc14b4869d671c::t_0fa43f12ace990 41-48,50
+app/bommo/[id]/intro-step.tsx
+  s_0685478a2c5635::t_408d3ccef3e30d 44
+app/collection/[type]/page.tsx
+  s_dc14b4869d671c::t_0fa43f12ace990 26-37,39-52
+app/components/loading-screen.tsx
+  s_dc14b4869d671c::t_0f46c359549a5d 27-28,30-32,37
+app/lib/game-context.tsx
+  s_dc14b4869d671c::t_0f46c359549a5d 56
+app/username/page.tsx
+  s_dc14b4869d671c::t_0fa43f12ace990 41-74,76-80,82-94
+app/sign-in/page.tsx
+  s_dc14b4869d671c::t_0fa43f12ace990 49-70,72-87
+app/globals.css
+  s_dc14b4869d671c::t_0f46c359549a5d 203,215-219
+  s_dc14b4869d671c::t_3ba00c5d8189f4 220
+app/bommo/[id]/world/page.tsx
+  s_dc14b4869d671c::t_0fa43f12ace990 17-20
+app/collection/page.tsx
+  s_dc14b4869d671c::t_0f46c359549a5d 19,36
+  s_dc14b4869d671c::t_0fa43f12ace990 16-18,20-26,28-35,37-49
+app/account/page.tsx
+  s_dc14b4869d671c::t_0fa43f12ace990 19-27,29-32,34-43
+app/bommo/[id]/step.tsx
+  s_dc14b4869d671c::t_0f46c359549a5d 44
+.vscode/settings.json
+  s_0685478a2c5635::t_4b483ee6ccb5e9 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "67b06e0384b4957cfead3ee6388c1b26f4eda58c",
+  "prompts": {},
+  "humans": {
+    "h_19bb0876386cb1": {
+      "author": "esromerog <esromerog@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_0685478a2c5635": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e4f5109-4894-4681-a909-2ba9ce27a43c",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "esromerog <esromerog@gmail.com>"
+    },
+    "s_dc14b4869d671c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "abfdad5b-d518-4aa6-84f6-2d84c8d5ec8a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "esromerog <esromerog@gmail.com>"
+    }
+  }
+}
