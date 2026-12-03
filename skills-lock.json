@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "auth0": {
+      "source": "auth0/agent-skills",
+      "commit": "441b8c4ef1cbfbd5be34204301c3973b16242679",
+      "sourceType": "github",
+      "skillPath": "plugins/auth0/skills/auth0/SKILL.md",
+      "computedHash": "6fb4e5538077f8a280bc6c37616ac38d73bee486f71759faceecfcae7e2d9d80"
+    }
+  }
+}

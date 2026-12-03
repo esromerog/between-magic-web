@@ -22,7 +22,7 @@ export type DrinkCharacter = {
 export const drinkCharacters: DrinkCharacter[] = [
   {
     id: "hojicha",
-    displayName: "",
+    displayName: "hojicha latte",
     art: hojichaArt,
     job: { name: "Farmer", description: "grow vegetables" },
     drink: {
@@ -61,7 +61,7 @@ export const drinkCharacters: DrinkCharacter[] = [
   },
   {
     id: "strawberry",
-    displayName: "strawberry shake",
+    displayName: "strawberry boba",
     art: strawberryArt,
     job: { name: "Conqueror", description: "convert other lands" },
     drink: {

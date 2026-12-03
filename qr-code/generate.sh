@@ -9,6 +9,11 @@ set -eu
 
 base="${1:?usage: $0 <base-url, e.g. https://your-domain.com> [output-dir]}"
 base="${base%/}"
+# Without a scheme, phones read the QR as plain text and open a web search.
+case "$base" in
+  http://*|https://*) ;;
+  *) base="https://$base" ;;
+esac
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="${2:-$root/qr-code/outputs}"
 mkdir -p "$out"
