@@ -11,7 +11,10 @@
   "dependencies": {
     "@auth0/nextjs-auth0": "^4.33.0",
     "@yudiel/react-qr-scanner": "^2.6.0",
+    "glin-profanity": "^4.0.1",
     "next": "16.4.6",
+    "obscenity": "^0.4.6",
+    "qrcode.react": "^4.2.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "spacetimedb": "^2.11.0"

@@ -1,13 +1,16 @@
-# AI-made utility to create qr-codes based on the character IDs
-
 #!/bin/sh
-# Generates one QR code PNG per character id in app/lib/drink_characters.tsx.
-# Each QR encodes <base-url>/order/<id> and is saved as <id>.png.
-# Usage: qr-code/generate.sh https://your-domain.com [output-dir]
-# Output defaults to qr-code/outputs (git-ignored).
+# AI-made utility to create qr-codes based on the character IDs
+#
+# Generates one QR code PNG per character id.
+# Each QR encodes <base-url>/bommo/<id> and is saved as <id>.png.
+# Usage: qr-code/generate.sh https://your-domain.com <id> [id...]
+# Output goes to qr-code/outputs (git-ignored), or $OUT_DIR if set.
 set -eu
 
-base="${1:?usage: $0 <base-url, e.g. https://your-domain.com> [output-dir]}"
+usage="usage: $0 <base-url, e.g. https://your-domain.com> <character-id> [id...]"
+base="${1:?$usage}"
+shift
+[ "$#" -gt 0 ] || { echo "$usage" >&2; exit 1; }
 base="${base%/}"
 # Without a scheme, phones read the QR as plain text and open a web search.
 case "$base" in
@@ -15,13 +18,11 @@ case "$base" in
   *) base="https://$base" ;;
 esac
 root="$(cd "$(dirname "$0")/.." && pwd)"
-out="${2:-$root/qr-code/outputs}"
+out="${OUT_DIR:-$root/qr-code/outputs}"
 mkdir -p "$out"
 
-# Lines look like:  id: "boba",
-sed -n 's/^ *id: *"\([^"]*\)".*/\1/p' "$root/app/lib/drink_characters.tsx" |
-while read -r id; do
-  url="$base/order/$id"
+for id in "$@"; do
+  url="$base/bommo/$id"
   # -l L : lowest error correction -> fewest modules -> biggest squares
   # -s 40: 40px per module, -m 2: 2-module quiet zone
   # transparent background (RGBA), black modules

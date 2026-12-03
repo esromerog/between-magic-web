@@ -10,13 +10,6 @@ import {
   type Infer as __Infer,
 } from "spacetimedb";
 
-import {
-  Biome,
-} from "./types";
-
 export default {
   characterId: __t.i32(),
-  get location() {
-    return Biome;
-  },
 };

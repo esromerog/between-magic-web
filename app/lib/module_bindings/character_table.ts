@@ -11,6 +11,8 @@ import {
 } from "spacetimedb";
 import {
   Drink,
+  Job,
+  Rank,
 } from "./types";
 
 
@@ -18,7 +20,14 @@ export default __t.row({
   characterId: __t.i32().primaryKey().name("character_id"),
   ownerId: __t.i32().name("owner_id"),
   name: __t.string(),
+  registered: __t.bool(),
   get drink() {
     return Drink;
+  },
+  get rank() {
+    return Rank;
+  },
+  get job() {
+    return Job;
   },
 });

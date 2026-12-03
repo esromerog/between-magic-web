@@ -34,9 +34,13 @@ import {
 } from "spacetimedb";
 
 // Import all reducer arg schemas
+import ClaimGuestCharactersReducer from "./claim_guest_characters_reducer";
 import CreateCharacterReducer from "./create_character_reducer";
+import CreateGuestClaimReducer from "./create_guest_claim_reducer";
 import DebugReducer from "./debug_reducer";
 import DespawnCharacterReducer from "./despawn_character_reducer";
+import RegisterCharacterReducer from "./register_character_reducer";
+import SetPlayerNameReducer from "./set_player_name_reducer";
 import SpawnCharacterReducer from "./spawn_character_reducer";
 
 // Import all procedure arg schemas
@@ -106,9 +110,13 @@ const tablesSchema = __schema({
 
 /** The schema information for all reducers in this module. This is defined the same way as the reducers would have been defined in the server, except the body of the reducer is omitted in code generation. */
 const reducersSchema = __reducers(
+  __reducerSchema("claim_guest_characters", ClaimGuestCharactersReducer),
   __reducerSchema("create_character", CreateCharacterReducer),
+  __reducerSchema("create_guest_claim", CreateGuestClaimReducer),
   __reducerSchema("debug", DebugReducer),
   __reducerSchema("despawn_character", DespawnCharacterReducer),
+  __reducerSchema("register_character", RegisterCharacterReducer),
+  __reducerSchema("set_player_name", SetPlayerNameReducer),
   __reducerSchema("spawn_character", SpawnCharacterReducer),
 );
 

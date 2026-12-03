@@ -6,13 +6,21 @@
 import { type Infer as __Infer } from "spacetimedb";
 
 // Import all reducer arg schemas
+import ClaimGuestCharactersReducer from "../claim_guest_characters_reducer";
 import CreateCharacterReducer from "../create_character_reducer";
+import CreateGuestClaimReducer from "../create_guest_claim_reducer";
 import DebugReducer from "../debug_reducer";
 import DespawnCharacterReducer from "../despawn_character_reducer";
+import RegisterCharacterReducer from "../register_character_reducer";
+import SetPlayerNameReducer from "../set_player_name_reducer";
 import SpawnCharacterReducer from "../spawn_character_reducer";
 
+export type ClaimGuestCharactersParams = __Infer<typeof ClaimGuestCharactersReducer>;
 export type CreateCharacterParams = __Infer<typeof CreateCharacterReducer>;
+export type CreateGuestClaimParams = __Infer<typeof CreateGuestClaimReducer>;
 export type DebugParams = __Infer<typeof DebugReducer>;
 export type DespawnCharacterParams = __Infer<typeof DespawnCharacterReducer>;
+export type RegisterCharacterParams = __Infer<typeof RegisterCharacterReducer>;
+export type SetPlayerNameParams = __Infer<typeof SetPlayerNameReducer>;
 export type SpawnCharacterParams = __Infer<typeof SpawnCharacterReducer>;
 

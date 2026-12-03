@@ -12,29 +12,22 @@ import {
 
 export const ActiveCharacter = __t.object("ActiveCharacter", {
   characterId: __t.i32(),
-  get spawnLocation() {
-    return Biome;
-  },
 });
 export type ActiveCharacter = __Infer<typeof ActiveCharacter>;
-
-// The tagged union or sum type for the algebraic type `Biome`.
-export const Biome = __t.enum("Biome", {
-  Desert: __t.unit(),
-  Ocean: __t.unit(),
-  Forest: __t.unit(),
-  Mountain: __t.unit(),
-  Grassland: __t.unit(),
-  Void: __t.unit(),
-});
-export type Biome = __Infer<typeof Biome>;
 
 export const Character = __t.object("Character", {
   characterId: __t.i32(),
   ownerId: __t.i32(),
   name: __t.string(),
+  registered: __t.bool(),
   get drink() {
     return Drink;
+  },
+  get rank() {
+    return Rank;
+  },
+  get job() {
+    return Job;
   },
 });
 export type Character = __Infer<typeof Character>;
@@ -66,9 +59,8 @@ export type Drink = __Infer<typeof Drink>;
 
 // The tagged union or sum type for the algebraic type `DrinkBase`.
 export const DrinkBase = __t.enum("DrinkBase", {
-  Hojicha: __t.unit(),
   Matcha: __t.unit(),
-  Boba: __t.unit(),
+  Tea: __t.unit(),
   Coffee: __t.unit(),
 });
 export type DrinkBase = __Infer<typeof DrinkBase>;
@@ -80,6 +72,20 @@ export const Flavor = __t.enum("Flavor", {
   Blueberry: __t.unit(),
 });
 export type Flavor = __Infer<typeof Flavor>;
+
+export const GuestClaim = __t.object("GuestClaim", {
+  code: __t.string(),
+  playerId: __t.i32(),
+});
+export type GuestClaim = __Infer<typeof GuestClaim>;
+
+// The tagged union or sum type for the algebraic type `Job`.
+export const Job = __t.enum("Job", {
+  Builder: __t.unit(),
+  Warrior: __t.unit(),
+  Philosopher: __t.unit(),
+});
+export type Job = __Infer<typeof Job>;
 
 // The tagged union or sum type for the algebraic type `Milk`.
 export const Milk = __t.enum("Milk", {
@@ -94,6 +100,15 @@ export const Player = __t.object("Player", {
   name: __t.string(),
 });
 export type Player = __Infer<typeof Player>;
+
+// The tagged union or sum type for the algebraic type `Rank`.
+export const Rank = __t.enum("Rank", {
+  Bronze: __t.unit(),
+  Silver: __t.unit(),
+  Gold: __t.unit(),
+  Mercury: __t.unit(),
+});
+export type Rank = __Infer<typeof Rank>;
 
 // The tagged union or sum type for the algebraic type `Size`.
 export const Size = __t.enum("Size", {

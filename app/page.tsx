@@ -1,11 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
-import { Suspense } from "react";
+import { redirect } from "next/navigation";
 
-export default function Home({ searchParams }: PageProps<"/">) {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center text-center">
-      
-    </div>
-  );
+// Players arrive through a QR code (/bommo/[id]); there is no home screen.
+export default function Home() {
+  redirect("/collection");
 }

@@ -18,5 +18,4 @@ export default {
   get drink() {
     return Drink;
   },
-  name: __t.string(),
 };

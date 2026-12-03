@@ -3,92 +3,340 @@
   themes: false;
 }
 
-/*
- * bommo theme — every color in the app lives in this file.
- * Hex values come from the Figma file (bommo-web). Change them here to tune contrast.
- */
+/* Colors are the Figma variables ("design guidelines" page). */
 @plugin "daisyui/theme" {
   name: "bommo";
   default: true;
-  prefersdark: false;
   color-scheme: light;
 
-  --color-base-100: #99f7bf; /* page background (mint) */
-  --color-base-200: #ffffff; /* buttons, inputs, biome cards */
-  --color-base-300: #ffebd6; /* character art card */
-  --color-base-content: #000000; /* text, borders */
+  --color-base-100: #f8eddb; /* Cream */
+  --color-base-200: #eadfce;
+  --color-base-300: #d6ccbd;
+  --color-base-content: #12151a; /* Deep Blue */
+  --color-primary: #12151a;
+  --color-primary-content: #f8eddb;
+  --color-secondary: #916aee; /* Purple: account screens */
+  --color-secondary-content: #f8eddb;
+  --color-accent: #ade586; /* Green. Changes with the drink type, see below */
+  --color-accent-content: #12151a;
+  --color-neutral: #12151a;
+  --color-neutral-content: #f8eddb;
+  --color-info: #54dad5; /* Blue */
+  --color-info-content: #12151a;
+  --color-success: #99f7bf; /* Light Green */
+  --color-success-content: #12151a;
+  --color-warning: #ffc952; /* Yellow */
+  --color-warning-content: #12151a;
+  --color-error: #fd4885; /* Pink Red */
+  --color-error-content: #f8eddb;
 
-  --color-primary: #ff257c; /* shadow under "Go forth" / "Venture in" */
-  --color-primary-content: #ffffff;
-  --color-error: #ff257c; /* "something went wrong" text */
-  --color-error-content: #ffffff;
-
-  /* Not used by the mockups yet; daisyUI needs them defined. */
-  --color-secondary: #71bbe3;
-  --color-secondary-content: #000000;
-  --color-accent: #ffcc49;
-  --color-accent-content: #000000;
-  --color-neutral: #000000;
-  --color-neutral-content: #ffffff;
-  --color-info: #71bbe3;
-  --color-info-content: #000000;
-  --color-success: #69c061;
-  --color-success-content: #000000;
-  --color-warning: #efae74;
-  --color-warning-content: #000000;
-
-  --radius-selector: 0.5rem;
-  --radius-field: 0.5rem; /* buttons: 8px corners */
+  --radius-selector: 2rem;
+  --radius-field: 12.5rem;
   --radius-box: 0.5rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
-  --border: 3px; /* the 3px black outlines */
+  --border: 2px;
   --depth: 0;
   --noise: 0;
 }
 
-@theme {
-  /* Figma uses each font's own ("normal") line height */
-  --text-xl--line-height: normal;
-  --text-2xl--line-height: normal;
-
-  /* Banner with the drink name on the name page */
-  --color-ribbon: #ff497a;
-  --color-ribbon-tail: #db3763; /* the ribbon color, darker */
-  --color-ribbon-content: #ffffff;
-
-  /* Highlight behind the character's name on the confirm page */
-  --color-name-highlight: #ffcc49;
-  /* Highlight behind the character's job (name page and confirm name tag) */
-  --color-job-highlight: #ff497a;
-
-  /* Biomes. Each has a main color (card shadow) and a highlight
-     (behind the biome name, and the card fill once it is locked in). */
-  --color-desert: #efae74;
-  --color-desert-highlight: #efae74;
-  --color-ocean: #71bbe3;
-  --color-ocean-highlight: #71bbe3;
-  --color-forest: #69c061;
-  --color-forest-highlight: #69c061;
-  --color-mountain: #6c6b70;
-  --color-mountain-highlight: #bababa;
-}
-
+/* Type tokens, matching the Figma text styles. */
 @theme inline {
-  --font-sans: var(--font-body-custom);
-  --font-display: var(--font-display-custom);
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jua), ui-rounded, sans-serif;
+  --font-hand: var(--font-indie-flower), cursive;
 }
 
-/* A button (or something inside it) that is disabled, or that sits in a form
-   that isn't filled in yet. Used by app/components/star-button.tsx. */
-@custom-variant inactive {
-  &:disabled {
-    @slot;
+@theme {
+  --text-headline: 1.5rem; /* 24 / 30, Jua */
+  --text-headline--line-height: 1.875rem;
+  --text-title: 1.25rem; /* 20 / 25, Jua ("subtitle" in Figma) */
+  --text-title--line-height: 1.5625rem;
+
+  /* Material 3 easing tokens */
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+}
+
+/* The accent follows the drink type (app/lib/drink-types.ts). */
+[data-drink="matcha"] {
+  --color-accent: #ade586;
+  --color-accent-content: #12151a;
+}
+[data-drink="coffee"] {
+  --color-accent: #e6b87e;
+  --color-accent-content: #12151a;
+}
+[data-drink="tea"] {
+  --color-accent: #99f7bf;
+  --color-accent-content: #12151a;
+}
+
+/* Paper grain: Figma's "Noise Background" effect, over every screen. Modals
+   sit above the page, so they carry their own. */
+body::after,
+dialog.modal[open]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  /* Overlay keeps the colors as vivid as in Figma */
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hand-drawn outline (Figma's "dynamic" stroke). The fill and the border sit on
+   a pseudo-element that gets wobbled by the #sketch filter in app/layout.tsx,
+   so the text on top stays crisp.
+   Set --sketch-fill and --sketch-stroke to change the colors. */
+/* In the base layer so utility classes (absolute, --sketch-fill…) still win.
+   Colors and shadow belong to one element: nested ones don't inherit them. */
+@layer base {
+  .sketch,
+  .btn {
+    position: relative;
+    isolation: isolate;
+    --sketch-fill: initial;
+    --sketch-stroke: initial;
+    --sketch-shadow: initial;
   }
-  :disabled & {
-    @slot;
+}
+.sketch::before,
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2px solid var(--sketch-stroke, var(--color-base-content));
+  border-radius: inherit;
+  background: var(--sketch-fill, transparent);
+  box-shadow: var(--sketch-shadow, 0 0 #0000);
+  filter: url(#sketch);
+  pointer-events: none;
+}
+
+/* daisyUI buttons, restyled to the Figma "Button" component: 48 tall pill. */
+.btn {
+  height: auto;
+  min-height: 3rem;
+  padding: 0.625rem 1rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+  gap: 0.5rem;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+}
+.btn::before {
+  inset: -2px;
+  --sketch-fill: var(--btn-bg);
+  transition: background-color 150ms var(--ease-emphasized);
+}
+.btn:is(:hover, :active, :focus-visible) {
+  background-color: transparent;
+  box-shadow: none;
+}
+.btn.btn-accent {
+  --btn-bg: var(--color-accent);
+  color: var(--color-accent-content);
+}
+.btn.btn-secondary {
+  --btn-bg: var(--color-secondary);
+  color: var(--color-secondary-content);
+}
+.btn.btn-cream {
+  --btn-bg: var(--color-base-100);
+  color: var(--color-base-content);
+}
+.btn.btn-outline {
+  --btn-bg: transparent;
+  color: inherit;
+}
+@media (hover: hover) {
+  .btn.btn-accent:hover {
+    --btn-bg: color-mix(in srgb, var(--color-accent), black 8%);
   }
-  form:invalid & {
-    @slot;
+  .btn.btn-secondary:hover {
+    --btn-bg: color-mix(in srgb, var(--color-secondary), black 8%);
+  }
+  .btn.btn-cream:hover {
+    --btn-bg: var(--color-base-200);
+  }
+  .btn.btn-outline:hover {
+    --btn-bg: color-mix(in srgb, currentColor 8%, transparent);
+    color: inherit;
+  }
+}
+/* "Selected" variants in Figma */
+.btn.btn-accent:active {
+  --btn-bg: color-mix(in srgb, var(--color-accent), black 24%);
+}
+.btn.btn-secondary:active {
+  --btn-bg: color-mix(in srgb, var(--color-secondary), black 24%);
+}
+.btn.btn-cream:active,
+.btn.btn-outline:active {
+  --btn-bg: color-mix(in srgb, var(--color-base-content) 14%, transparent);
+}
+.btn:disabled {
+  opacity: 0.6;
+  border-color: transparent;
+  background: transparent;
+}
+.btn.btn-accent:disabled {
+  color: var(--color-accent-content);
+}
+.btn.btn-secondary:disabled {
+  color: var(--color-secondary-content);
+}
+.btn.btn-outline:disabled {
+  color: inherit;
+}
+
+/* 24px screen margins, plus room for notches and home indicators. */
+@utility pt-screen {
+  padding-top: calc(env(safe-area-inset-top) + 1.5rem);
+}
+@utility pb-screen {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 1.5rem);
+}
+
+/* Mercury's iridescent underline: the gradient of Figma 107:66, drifting */
+.iridescent {
+  background-image: linear-gradient(
+    90deg,
+    #0ef5ec,
+    #916aee 25%,
+    #99f7bf 60%,
+    #fd4885 80%,
+    #0ef5ec
+  );
+  background-size: 200% 100%;
+  animation: iridescent 3s linear infinite;
+}
+@keyframes iridescent {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* "scroll down" on the intro, arriving after the greeting has been read */
+.scroll-cue {
+  animation: scroll-cue 500ms var(--ease-emphasized-decelerate) 1500ms both;
+}
+@keyframes scroll-cue {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+
+/* Loading sparkles: each one breathes and turns a little, out of step */
+.twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+    scale: 0.6;
+    rotate: 20deg;
+  }
+}
+
+/* ---- Motion: https://m3.material.io/styles/motion/transitions ---- */
+
+/* Content fading in once the data has loaded */
+.enter-fade {
+  animation: fade-in 300ms var(--ease-emphasized-decelerate) both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Let taps through while a transition is running */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Forward and backward: shared axis with a fade */
+@keyframes slide-from {
+  from {
+    translate: var(--slide) 0;
+  }
+}
+@keyframes slide-to {
+  to {
+    translate: var(--slide) 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+::view-transition-old(.nav-forward) {
+  --slide: -30px;
+  animation:
+    100ms var(--ease-emphasized-accelerate) both fade-out,
+    400ms var(--ease-emphasized) both slide-to;
+}
+::view-transition-new(.nav-forward) {
+  --slide: 30px;
+  animation:
+    300ms var(--ease-emphasized-decelerate) 100ms both fade-in,
+    400ms var(--ease-emphasized) both slide-from;
+}
+::view-transition-old(.nav-back) {
+  --slide: 30px;
+  animation:
+    100ms var(--ease-emphasized-accelerate) both fade-out,
+    400ms var(--ease-emphasized) both slide-to;
+}
+::view-transition-new(.nav-back) {
+  --slide: -30px;
+  animation:
+    300ms var(--ease-emphasized-decelerate) 100ms both fade-in,
+    400ms var(--ease-emphasized) both slide-from;
+}
+
+/* Container transform: a card growing into a screen, and back */
+::view-transition-group(.container) {
+  animation-duration: 500ms;
+  animation-timing-function: var(--ease-emphasized);
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+::view-transition-old(.container),
+::view-transition-new(.container) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+::view-transition-old(.container) {
+  animation: 150ms linear both fade-out;
+}
+::view-transition-new(.container) {
+  animation: 350ms linear 100ms both fade-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  .enter-fade {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  .iridescent,
+  .scroll-cue,
+  .twinkle {
+    animation: none;
   }
 }
